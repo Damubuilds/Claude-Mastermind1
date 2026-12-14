@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta name="copyright" content="© Trailblazers. All rights reserved. Unauthorized copying, reverse engineering or redistribution is prohibited." />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+    <!-- Never cache the app shell. Hashed assets handle their own caching;
+         the shell must always revalidate so new deploys are picked up. -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Trailblazers" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <title>Trailblazers.io — The Minority Business Ecosystem</title>
+    <meta name="description" content="A closed-loop business ecosystem &amp;  for minority entrepreneurs: capital, agency services, cohorts, community and white-label SaaS in one operating system.">
+    <meta name="author" content="Trailblazers Mastermind Club" />
+    <meta name="theme-color" content="#00d672" />
+    <link rel="canonical" href="https://trailblazermastermind.lovable.app/" />
+
+    <!-- Document-style font palette for rich text editors -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <meta property="og:type" content="website" />
+    
+    
+    <meta property="og:image" content="/og-image.png">
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://trailblazermastermind.lovable.app/" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Trailblazers" />
+    
+    
+    <meta name="twitter:image" content="/og-image.png">
+    <meta property="og:title" content="Trailblazers.io — The Minority Business Ecosystem">
+  <meta name="twitter:title" content="Trailblazers.io — The Minority Business Ecosystem">
+  <meta property="og:description" content="A closed-loop business ecosystem &amp;  for minority entrepreneurs: capital, agency services, cohorts, community and white-label SaaS in one operating system.">
+  <meta name="twitter:description" content="A closed-loop business ecosystem &amp;  for minority entrepreneurs: capital, agency services, cohorts, community and white-label SaaS in one operating system.">
+</head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tb-fire" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="3" seed="3" result="n"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="0.8s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="0.6"/></filter>
+    <!-- Fine, low-amp turbulence for the avatar fire ring: enough to break the
+         halo into living tendrils without turning it into a bonfire. -->
+    <filter id="tb-fire-soft" x="-45%" y="-45%" width="190%" height="190%"><feTurbulence type="fractalNoise" baseFrequency="0.06 0.12" numOctaves="3" seed="4" result="n"><animate attributeName="seed" values="1;2;3;4;5;6;7;8;9;10;11;12" dur="1.1s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="tb-fire-soft-still" x="-45%" y="-45%" width="190%" height="190%"><feTurbulence type="fractalNoise" baseFrequency="0.06 0.12" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="tb-fire-bloom" x="-45%" y="-45%" width="190%" height="190%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.08" numOctaves="2" seed="9" result="n"><animate attributeName="seed" values="1;2;3;4;5;6;7;8" dur="1.7s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="tb-fire-bloom-still" x="-45%" y="-45%" width="190%" height="190%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.08" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

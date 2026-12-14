@@ -1,0 +1,85 @@
+# Project architecture rules
+- Informational card actions open existing record-aware detail/calendar popups; explicit page links and edit/delete/copy/download keep their direct handlers. Why: inspection keeps page position, no duplicate records.
+- Shared post GIF attachments use the existing KLIPY picker or awaited original-file member media uploads and retain an explicit image URL in previews. Why: GIF animation and published previews must not depend on filenames or temporary blobs.
+- Cohort rewards use cohort_reward_action for enrollment-checked check-ins, evidence and independent facilitator reviews; approved claims credit the existing points ledger once. Why: browser actions cannot invent XP or self-award rewards.
+
+- `/agency`: activity; `/agency/manage`: role-gated House; separate account/admin data.
+- Top nav: src/lib/nav/AGENTS.md.
+- Admin is server-granted; defer auth reads, preserve session storage, sanitize return paths against loops.
+- Authority: docs/reference/09-platform-system-v4.md; calendar: src/lib/calendar/AGENTS.md.
+- Member items: account rows win; listings never use blob mirrors. Uploads require media rows and awaited record saves; failed edits stay open.
+- Profiles: own records override samples; label samples, never fake identity/contact/video avatars.
+- Admin: commandRegistry/admin kit; contributions: audited role-checked RPCs; money/ops: dedicated managers.
+- Build a Biz discounts resolve server-side: personal > partner > admin > house; members cannot set their price.
+- Integration keys: integration-credentials only (AES, service-role), resolved member > partner > house in _shared/integrations/resolve.ts.
+- Header = bar+iPad row+ticker+Take Action; popups use --tb-safe-top, sticky rows --tb-module-top (viewport.ts); locks on html. Compact dock stays mounted. TabletNavBar sticks below measured header; landing display:contents preserves sticky bounds.
+- Touch bottom-navigation submenus use shared dock-size/clearance tokens and are positioned outside the bar flow. Why: menus must clear the floating launcher without shifting navigation.
+- `CtaPulldown` renders one `site_cta_banner` row under the top bar on all devices; read when enabled, writes require has_role admin.
+- Airtable lists push server-only via `tb_list_*`/platform_key; edits require approved `airtable_change_requests`. Legacy sync cannot import identity/access (reference/08-member-tracking-controls.md).
+- Calls: `callActions`; comms rules in docs/COMMS.md. Live data: useLiveTable/liveHub (one shared channel), never per-page channels.
+- PageFrame owns gutters; nested frames add none or repeat percentage caps. Touch-tablet rails stack inside the slim outer frame to avoid squeezed desktop columns. Consoles use viewport.ts; inline shells aren't sticky. UI: docs/design/PLATFORM-COLORWAY.md tokens; check:ui-colors debt only shrinks.
+- Page sections: `page_sections`/`ad_campaigns` → `SectionSlot` + wp-bridge manifest, one record. Landing/web/funnel pages render in a `data-tb-styleable` frame (admin styles via `page_style_overrides`); profile looks only via `profile_themes`.
+- `house-booking` routes to a `house_booking_team` host (or round-robin); sync uses host connections, house fallback only, so hosts own bookings.
+- Signed-out root → `/login` → `/entry` → onboarding; entryPath carries safe destination, mode and landing URL in the query so reload/back preserves the handoff. Sign-in controls go directly to Entry; landing prompts gate only account destinations and close before navigation. App routes render guest with chrome; Entry is standalone without chrome. Guest explicit; alpha never signs in. Hero owns version selector; LandingFrame gates account data only — view controls use `data-tb-public-*`.
+- AI: inhouse/engine.ts
+- Profile document consultation uses authenticated, transient uploads in profile-autofill and in-house extractive suggestions with evidence; Guided Fill and Import share reviewed saves through useProfileEditor. Why: private résumés must not become public files or change profiles without member review.
+- RichBodyField/sanitizeHtml/RichBody preserve formatting; hydration preserves official rows; pinned captions update existing pins with read-back.
+- Saved views share access-checked savedTitles/openSavedRecord; canonical detail routes or permitted previews prevent dead links.
+- Brand: brand_ip_profiles (useBrandIP).
+- In-page switches: `prepareTabTransition`/`useTabNavigate`; only `anchorModule` positions the nearest named rail; real page/record links stay distinct.
+- Ticket and player-card directory pages share the BusinessMemberMock workspace, filters and saved identifiers; player cards open the existing member/business contact panels. Why: card presentation must not fork discovery behavior or contact workflows.
+- V2 uses shared assessment, catalog, initiative and booking; Form Studio → form-public → crm_event_outbox, never duplicate records.
+- Thread files: private, authorized.
+- Profile menus: role defaults; writes use can_edit_profile_nav; navLimits guards editor/save. Portal menus; active tabs reveal; separate arrows.
+- HostConsoleShell/Control Tower use server totals; phones are gated by PHONE_SURFACES/HostConsoleGate.
+- Media: member_media; allowlisted/sandboxed embedRegistry; MediaShell/Lightbox/DetailPanel; video_placements.
+- Profile showcase uses owner-only starter scaffolding from showcaseEditorDraft and the original profiles record/editor; no fallback media or new placement records. Why: an empty CMS frame must not publish demonstration content or overwrite custom menus.
+- Video avatars resolve explicit saved media first; sample loops require matching sample identity and portrait. Feed carousels and previews share MediaShell playback with only the selected slide active. Why: real identities must never inherit demonstration footage and hidden slides must not keep playing.
+- Support/Success page/panel/desk: one support_cases row owns one support-kind threads row; support_case_* RPCs and house_inbox_queue align member/House views.
+- Messages: tb_message→notifications→outbox→notify-fanout→platform-mail; mentions notify_mentions; aligns bell/email/logs.
+- Realtime notification inserts use communicationAlerts and its body-portaled presentation queue; ordinary success/error toasts remain separate.
+- Member requests: only memberActions → member_request_* RPCs (bilateral saves/notices/logs).
+- ListingStudio: one row per kind+item; event reads share applyEventPresentation; live display never overrides money/access.
+- Email: notification_email_decision, atomic prefs, audited rules, unique delivery keys block opt-out bypass/replay.
+- Wallet/Settings share WalletBillingPanel; server-confirmed money only (history rules: src/lib/wallet/AGENTS.md).
+- Settings Plans & Payments reuses PlatformPackages and reads member_access; processor editing filters the encrypted IntegrationsHub, never invents subscriptions or writes tiers directly. Why: account changes follow the same catalog, checkout and credential ownership as the rest of the platform.
+- Popups: POPUP LAYOUT in index.css (see ui/AGENTS.md); fullscreen tools: fullbleed + tb-workspace-takeover; create/menu portal to body.
+- Contacts: ContactRecord/`?section=`; popup uses account editor, public display_phone. Core identity/channels render before optional slices; request guards and shared live reads prevent stale subjects. Tabs: live reads keep editable ghosts.
+- Read nested AGENTS.md: components, lib/cart, lib/calls, academy, nav, builders, booking, messaging, meetings, safes.
+- Team access: admin paths file staff requests; admin-approval mails links to ADMIN_APPROVER_EMAIL. Why: no self-granted admin.
+- House assets: `house_assets` via lib/house/assets.ts; original seeds; admin RPC publish/rollback.
+- Plan licensing: src/lib/access/AGENTS.md; program_tiers/member_access plus audited rules/grants; catalog-only modules never imply server enforcement.
+- Feed composer: Post (quick + Full builder) plus media Share; articles belong to Blog/Media and product/service listings to Agency/Marketplace. Why: social publishing stays distinct from dedicated content/catalog records.
+- Shared section links are path+query+#m-<row slug> from TabScroller; installModuleArrival (main.tsx) waits for the module and ScrollToTop skips those hashes.
+- Cohort listings, rosters and join requests change only through cohort_manage (audited in cohort_program_events); any member owns drafts, non-admin submissions and live edits go to admin review; newsletter drafts reach members only via newsletter_review. Why: owners cannot publish or seat themselves from the browser.
+- Per-seller checkout: platform_checkout `<key>:<group>` removes only paid lines. Why: retries reuse receipts; unpaid stay.
+- Member/partner meeting approval and host reassignment go only through meeting_review / meeting_assign_host (approvers: admin, moderator, team, active House host; audited, host notified). Why: reviewers are server-checked and decisions keep one audit trail.
+- Support Desk reads support_cases; follow-ups only via support_followups; HighLevel in via support_case_ingest (contact id > email > phone, else support_unmatched), out via crm-inbox + support_case_sync_mark. Why: one case record.
+- Pool access rules: pool_collections and pool_contributions policies call public.is_pool_owner / public.is_pool_contributor (SECURITY DEFINER), never each other's tables. Why: cross-table policy references made every pool list request fail with infinite recursion.
+- House HighLevel calls go through crmApiForLocation, which tries each House key in order on 401 and maps a rejected key to sync_state pending_auth with a friendly message. Why: one bad key must not fail member syncs.
+- Builder Inquire buttons go only through `agency_inquiry_submit`, which creates the member proposal and its linked House support case together. Why: a proposal must never exist without its Support Desk ticket.
+- Bookings await house-booking for busy/seat/host checks; service drafts use serialized servicePersistence saves with read-back. Local caches never confirm saves. Why: no fake confirmations.
+- Event attendance actions await changeRsvp; setRsvp only caches confirmed purchases or explicit samples, and calendar exports retain saved timestamps. Why: caching a purchase must never reserve seats again or conceal a failed cancellation.
+- Campaign price inputs: priceRange validation/inclusive filtering; never alter quotes. Why: discovery, not pricing authority.
+- Global UI scale lives in the index.css root font-size (15px); keep UI sizing rem-based so scale changes stay whole-app, and never shrink the fixed chrome (header, dock, ticker). Why: Damu wants the whole UI a touch smaller without per-card patchwork.
+- Money: pay_ledger_* is append-only double-entry; money-out only via tb-payouts on requests approved by tb_request_cashout/tb_review_payout; cashable = tb_earnings. Why: one balanced record, no double sends.
+- Look-alike modules follow docs/design/MODULE-STANDARDS.md; owner/House managers use components/manager/ManagerKit with section-owned audited actions; listing rows only via src/lib/listings. Why: copies drifted.
+- Pages lazy-load (App.tsx, Layout Suspense); getUser deduped (lib/auth/dedupeGetUser). Why: slow signed-in loads.
+- Groups: /groups/:id (?tab=,switcher) use GroupDetailModalV2 variant="page";demo groups popup. (one module)
+- Splits/House deposits only via tb-payouts (splitMath, per-line idempotency, processor_controls; cron runs approved work only). Why: no double-pay.
+- Popup display values: record > content_values (content_value_publish) > seed, src/lib/content/contentValues.ts. Why: one editable source.
+- SEO: SeoHead+routeSeo (seo_pages > seed); isPrivatePath = noindex, no sitemap.
+- Guest policies call only anon-granted functions (check: scripts/page-sweep.py). Why: blank guest pages.
+- Team Studio: talent_profiles+samples; hire via agency_inquiry_submit only.
+
+<!-- LOVABLE:BEGIN -->
+- New public tables must install restrictive owner/admin DELETE policies and the shared removal guard/audit triggers in their migration; use explicit ownership mappings for assignments. Why: new features must inherit global removal authority.
+- Removal controls use RecordRemovalButton or canRemove with actual ownership and server-verified roles; handlers await affected-row confirmation before removing files or changing local lists. Why: edit/host privileges and filtered writes are not proof of removal.
+<!-- LOVABLE:END -->
+- Perf: startup loads brand fonts only (builder fonts via lib/fonts/builderFonts); offline SW registers only via lib/pwa/register.ts. Why: faster paint, no stale previews.
+- Modern pass: modern-pass.css; MVP polish via html[data-tb-page] (PageTag). Why: no page-logic edits.
+- Business video showcase: business_video_showcases by slug via ProfileVideoShowcase save prop. Why: no business table.
+- Status reports: docs/audit/AGENTS.md.
+- Barter/Lead Exchange routing and ownership: src/components/leads/AGENTS.md.
+- Luxury kit: src/components/lux/AGENTS.md.
+- Security guards: supabase/functions/AGENTS.md; `check:security`.
